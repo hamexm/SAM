@@ -463,7 +463,7 @@ function App() {
 
         {/* SERVICES WE OFFER */}
         <section id="services" className="offer-section section-pad" data-testid="services-section">
-          <div className="section-heading-row light-heading">
+          <div className="section-heading-row">
             <div>
               <p className="eyebrow"><span /> OUR SERVICES</p>
               <h2>Services we offer</h2>

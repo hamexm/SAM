@@ -441,6 +441,7 @@ h1 em, h2 em { color: var(--sky); font-style: normal; }
   .about-section { grid-template-columns: 1fr; }
   .about-visual { margin-top: 8px; }
   .offer-grid { grid-template-columns: 1fr; }
+  .offer-section .section-heading-row { margin-bottom: 36px; }
   .reason-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .numbers-inner { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(3) { border-right: 0; padding-left: 0; }
