@@ -16,7 +16,6 @@ import {
   Phone,
   ShieldCheck,
   Truck,
-  Wrench,
   X,
 } from "lucide-react";
 import "@/App.css";
@@ -30,26 +29,14 @@ const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Equipment", href: "#equipment" },
   { label: "Contact", href: "#contact" },
 ];
 
-const SERVICES = [
-  ["01", "Hydraulic Repair", "Precision diagnostics and repairs that restore pressure, power, and uptime."],
-  ["02", "Forklift Rental", "Dependable lifting equipment configured for demanding warehouse operations."],
-  ["03", "Mechanical Repair", "Workshop expertise for engines, transmissions, brakes, and moving assemblies."],
-  ["04", "Electrical Repair", "Clear fault finding for electrical and electronic systems across your fleet."],
-  ["05", "Preventive Maintenance", "Planned care that catches small issues before they become costly downtime."],
-  ["06", "Spare Parts", "A practical parts network for hydraulic, mechanical, and material handling systems."],
-];
-
-const EQUIPMENT = [
-  ["SAM Vantage X5", "Counterbalance forklift", "01"],
-  ["SAM Atlas R9", "Narrow-aisle reach truck", "02"],
-  ["SAM Core HPU-12", "Compact hydraulic power unit", "03"],
-  ["SAM Strata S3", "High-capacity pallet stacker", "04"],
-  ["SAM Apex L8", "Stable-access scissor lift", "05"],
-  ["SAM Mule M7", "Heavy-yard material handler", "06"],
+const OFFERED_SERVICES = [
+  ["01", "Forklift Rental Service", "Electric, diesel, LPG, reach trucks and stackers available for rent, with sales also offered."],
+  ["02", "Repair & Maintenance", "Engine and transmission overhauling in our own workshop by skilled technicians, using original spares."],
+  ["03", "Tyre Supply & Fitting", "Solid and pneumatic tyres for all types of forklifts and reach trucks."],
+  ["04", "Traction Batteries & Chargers", "We sell and repair traction batteries, including Trojan, plus chargers, connectors and cables."],
 ];
 
 const REASONS = [
@@ -474,57 +461,28 @@ function App() {
           </div>
         </section>
 
-        {/* SERVICES — bento */}
-        <section id="services" className="dark-section section-pad" data-testid="services-section">
-          <div>
-            <div className="section-heading-row">
-              <div>
-                <p className="eyebrow light"><span /> WHAT WE DO</p>
-                <h2>Support that works<br /><em>as hard as you do.</em></h2>
-              </div>
-              <p className="section-aside">
-                From first inspection to final handover, our fictional service team keeps
-                the details under control.
-              </p>
+        {/* SERVICES WE OFFER */}
+        <section id="services" className="offer-section section-pad" data-testid="services-section">
+          <div className="section-heading-row light-heading">
+            <div>
+              <p className="eyebrow"><span /> OUR SERVICES</p>
+              <h2>Services we offer</h2>
             </div>
+            <p className="section-aside">
+              Forklift rental, repair and spares support for your site in Sharjah and across the UAE.
+            </p>
           </div>
-          <div className="service-grid">
-            {SERVICES.map(([num, title, desc]) => (
-              <article className="service-card" key={num} data-testid={`service-card-${num}`}>
-                <span className="card-number">{num}</span>
-                <Wrench size={21} className="card-icon" />
-                <h3>{title}</h3>
-                <p>{desc}</p>
-                <ArrowUpRight size={15} className="card-arrow" />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* EQUIPMENT */}
-        <section id="equipment" className="equipment-section section-pad" data-testid="equipment-section">
-          <div>
-            <div className="section-heading-row light-heading">
-              <div>
-                <p className="eyebrow"><span /> FEATURED EQUIPMENT</p>
-                <h2>Ready for the<br /><em>heavy lifting.</em></h2>
-              </div>
-              <p className="section-aside">
-                A fictional fleet of capable machines, selected to meet the pace and
-                pressure of industrial work.
-              </p>
-            </div>
-          </div>
-          <div className="equipment-grid">
-            {EQUIPMENT.map(([name, type, num], i) => (
-              <article className="equipment-card" key={name} data-testid={`equipment-card-${i + 1}`}>
-                <div className="equipment-image">
-                  <img src={PLACEHOLDER} alt={name} />
-                  <span>IMG / {num}</span>
+          <div className="offer-grid">
+            {OFFERED_SERVICES.map(([num, title, desc]) => (
+              <article className="offer-card" key={num} data-testid={`service-card-${num}`}>
+                <div className="offer-image">
+                  {/* Replace this div with <img src="..." alt="..." /> when photos are ready */}
+                  <span>PHOTO / {num}</span>
                 </div>
-                <div className="equipment-card-copy">
-                  <p>{type.toUpperCase()}</p>
-                  <h3>{name}</h3>
+                <div className="offer-copy">
+                  <p className="offer-num">{num}</p>
+                  <h3>{title}</h3>
+                  <p className="offer-desc">{desc}</p>
                 </div>
               </article>
             ))}
